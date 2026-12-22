@@ -1,0 +1,29 @@
+[project]
+name = "herascrape-tiktok-scraper"
+description = "Audit a public TikTok profile, export comments and pick a giveaway winner using TikTok Web."
+version = "0.1.0"
+requires-python = ">=3.10"
+readme = "README.md"
+license = "MIT"
+dependencies = ["httpx>=0.27,<1", "pydantic>=2.8,<3"]
+
+[project.scripts]
+tiktok-scraper = "tiktok_scrapers.cli:main"
+
+[project.urls]
+Repository = "https://github.com/herascrape/tiktok-scraper"
+Documentation = "https://herascrape.com/docs/api/tiktok"
+
+[dependency-groups]
+dev = ["pytest>=8","ruff>=0.11","pyright>=1.1.400"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["tiktok_scrapers"]
+
+[tool.pyright]
+typeCheckingMode = "strict"
+include = ["tiktok_scrapers", "tests"]
